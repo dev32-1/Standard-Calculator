@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="900" viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+  <!-- simple paw overlay to appear in front of the calculator -->
+  <g transform="translate(0,0)" opacity="0.98">
+    <!-- side paw / finger grip - narrow vertical paw that sits at calculator side -->
+    <g id="side-paw" transform="translate(0,0)">
+      <ellipse cx="0" cy="0" rx="30" ry="70" fill="#0b0b0b"/>
+      <ellipse cx="-18" cy="-40" rx="12" ry="18" fill="#0b0b0b"/>
+      <ellipse cx="0" cy="-52" rx="14" ry="20" fill="#0b0b0b"/>
+      <ellipse cx="18" cy="-40" rx="12" ry="18" fill="#0b0b0b"/>
+    </g>
+  </g>
+</svg>

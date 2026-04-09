@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="900" height="900" viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="eyeGlow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- stylized black cat with more detailed face -->
+  <g transform="translate(100,50)" opacity="0.98">
+    <!-- body -->
+    <ellipse cx="350" cy="560" rx="260" ry="220" fill="#0b0b0b"/>
+    <!-- head -->
+    <circle cx="350" cy="300" r="160" fill="#0b0b0b"/>
+    <!-- ears -->
+    <path d="M250,200 L300,120 L320,210 Z" fill="#0b0b0b"/>
+    <path d="M450,200 L500,120 L480,210 Z" fill="#0b0b0b"/>
+
+    <!-- facial details -->
+    <!-- eye whites -->
+    <ellipse cx="320" cy="300" rx="32" ry="44" fill="#ffffff"/>
+    <ellipse cx="380" cy="300" rx="32" ry="44" fill="#ffffff"/>
+    <!-- pupils -->
+    <ellipse cx="320" cy="304" rx="10" ry="20" fill="#0b0b0b"/>
+    <ellipse cx="380" cy="304" rx="10" ry="20" fill="#0b0b0b"/>
+    <!-- highlights in eyes -->
+    <circle cx="312" cy="292" r="6" fill="url(#eyeGlow)" opacity="0.9"/>
+    <circle cx="372" cy="292" r="6" fill="url(#eyeGlow)" opacity="0.9"/>
+
+    <!-- nose -->
+    <path d="M350,330 Q358,338 350,346 Q342,338 350,330" fill="#6b2e2e"/>
+    <!-- mouth lines -->
+    <path d="M350,346 C350,356 365,360 378,366" stroke="#3b1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M350,346 C350,356 335,360 322,366" stroke="#3b1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- whiskers -->
+    <path d="M280,336 C240,332 220,320 200,322" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M280,352 C240,352 220,356 200,362" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M420,336 C460,332 480,320 500,322" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M420,352 C460,352 480,356 500,362" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+    <!-- subtle ear inner highlights -->
+    <path d="M300,140 C310,160 320,170 320,190" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.2"/>
+    <path d="M500,140 C490,160 480,170 480,190" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.2"/>
+
+    <!-- tail -->
+    <path d="M600,560 C700,480 740,380 720,340 C700,300 640,320 600,380" stroke="#0b0b0b" stroke-width="40" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

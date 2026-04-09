@@ -1,0 +1,82 @@
+/* Light blue theme, Windows-like calculator */
+:root{
+  --bg: #e6f4ff;
+  --calc-bg: #cfefff;
+  --panel: #bbdefb;
+  --accent: #90caf9;
+  --button: #b3e5fc;
+  --button-dark: #98d3f8;
+  --text: #012a4a;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, Arial, sans-serif;background: linear-gradient(135deg, #d9f1ff 0%, #e6f7ff 100%)}
+.bg-wrap{position:fixed;inset:0;overflow:hidden;z-index:0;display:flex;align-items:center;justify-content:center}
+.bg-wrap::before{
+  content:"";
+  position:absolute;inset:0;background:linear-gradient(180deg, rgba(230,247,255,0.6), rgba(217,241,255,0.45));
+  z-index:0;pointer-events:none;
+}
+.manhwa{
+  position:absolute;left:65%;top:50%;width:66vw;max-width:900px;opacity:0.98;pointer-events:none;transform-origin:center;animation:float 10s ease-in-out infinite alternate;
+  filter: drop-shadow(0 12px 30px rgba(2,64,104,0.06));
+  z-index:0;
+}
+
+.speech-bubble{
+  position:absolute;left:78%;top:38%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;
+  background:rgba(255,255,255,0.95);color:#0b0b0b;padding:10px 14px;border-radius:12px;box-shadow:0 6px 18px rgba(2,64,104,0.12);font-weight:600;
+  font-family:Segoe UI, Roboto, Arial, sans-serif;max-width:220px;text-align:center;
+  animation:float 10s ease-in-out infinite alternate;
+}
+.speech-bubble::after{
+  content:"";position:absolute;left:-10px;top:50%;transform:translateY(-50%);border-width:8px 10px 8px 0;border-style:solid;border-color:transparent rgba(255,255,255,0.95) transparent transparent;display:block;
+}
+
+.paw{
+  position:absolute;pointer-events:none;z-index:4;opacity:0.98;transform-origin:center;animation:float 10s ease-in-out infinite alternate;filter:drop-shadow(0 8px 18px rgba(2,64,104,0.12));
+  width:120px;max-width:18vw;
+}
+.paw-left{left:calc(50% - 210px);top:50%;transform:translateY(-50%)}
+
+@keyframes float{
+  /* keep the image centered while animating up/down and rotating */
+  0%{transform:translate(-50%,-50%) translateY(0) rotate(-1deg)}
+  100%{transform:translate(-50%,-50%) translateY(-18px) rotate(1deg)}
+}
+
+/* small walking cat */
+@keyframes walk{
+  0%{transform:translateX(0) translateY(0) scaleX(1)}
+  25%{transform:translateX(18px) translateY(-2px) scaleX(1)}
+  50%{transform:translateX(36px) translateY(0) scaleX(1)}
+  75%{transform:translateX(18px) translateY(2px) scaleX(1)}
+  100%{transform:translateX(0) translateY(0) scaleX(1)}
+}
+.small-cat{
+  position:fixed;left:6%;bottom:6%;width:110px;max-width:12vw;z-index:2;pointer-events:none;animation:walk 6s linear infinite;
+}
+
+main{height:100%;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.calculator{width:300px;background:linear-gradient(180deg,var(--calc-bg),var(--panel));border-radius:22px;padding:18px;box-shadow: 0 8px 20px rgba(2,64,104,0.15), inset 0 2px 0 rgba(255,255,255,0.6);border:1px solid rgba(1,42,74,0.08);position:relative;z-index:3}
+.calculator{transform:translateY(18px)}
+.calculator *{pointer-events:auto}
+.screen{height:70px;background:linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.2));border-radius:12px;padding:10px;margin-bottom:16px;display:flex;align-items:center}
+.screen-inner{flex:1;background:linear-gradient(180deg, var(--panel), rgba(255,255,255,0.25));border-radius:10px;padding:6px}
+.display{font-size:34px;color:var(--text);text-align:right;padding-right:8px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.btn{background:var(--button);border-radius:50%;height:62px;border:none;color:var(--text);font-size:20px;box-shadow: 0 6px 0 var(--button-dark), inset 0 2px 0 rgba(255,255,255,0.6);cursor:pointer}
+.btn.op{background:var(--accent);border-radius:50%;}
+.btn.eq{background:var(--accent);border-radius:50%;grid-column:4}
+.btn.special{background:linear-gradient(180deg,var(--button),var(--panel));font-weight:700}
+.btn.clear{grid-column:1/5;background:linear-gradient(180deg,var(--panel),var(--button));border-radius:16px;height:46px}
+.info-pill{margin-top:14px;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2));border-radius:18px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--text)}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.25);z-index:9999}
+.hidden{display:none}
+.modal-content{background:white;padding:20px;border-radius:10px;min-width:260px;position:relative}
+.close{position:absolute;right:8px;top:8px;border:none;background:transparent;font-size:20px}
+
+/* responsive */
+@media (max-width:420px){.calculator{transform:scale(0.9)}}
